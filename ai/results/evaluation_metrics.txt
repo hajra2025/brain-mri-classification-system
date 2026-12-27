@@ -1,0 +1,7 @@
+Brain MRI Classification Evaluation
+
+Test Loss: 0.1799
+Test Accuracy: 94.40%
+Precision: 94.35%
+Recall: 94.89%
+F1-Score: 94.56%

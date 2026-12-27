@@ -1,0 +1,20 @@
+BRAIN MRI CLASSIFICATION - MODEL COMPARISON
+
+Accuracy:
+Custom CNN: 94.4%
+MobileNetV2: 92.9%
+
+Precision:
+Custom CNN: 94.35%
+MobileNetV2: 93.7%
+
+Recall:
+Custom CNN: 94.89%
+MobileNetV2: 93.43%
+
+F1-Score:
+Custom CNN: 94.56%
+MobileNetV2: 93.45%
+
+FINAL CONCLUSION:
+Custom CNN achieved better performance than MobileNetV2 on the test dataset across all four evaluation metrics.

@@ -1,0 +1,5 @@
+Metric,Custom CNN (%),MobileNetV2 (%)
+Accuracy,94.4,92.9
+Precision,94.35,93.7
+Recall,94.89,93.43
+F1-Score,94.56,93.45
