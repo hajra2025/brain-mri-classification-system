@@ -1,0 +1,7 @@
+MobileNetV2 Evaluation Results
+
+Test Loss: 0.1972
+Accuracy: 92.90%
+Precision: 93.70%
+Recall: 93.43%
+F1-Score: 93.45%
