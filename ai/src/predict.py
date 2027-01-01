@@ -1,9 +1,7 @@
 
 import tensorflow as tf
 import numpy as np
-
 from pathlib import Path
-
 
 # Model path
 MODEL_PATH = Path("ai/models/best_model.keras")
@@ -19,7 +17,6 @@ CLASS_NAMES = [
     "pituitary"
 ]
 
-
 # Load trained model
 print("\nLoading Brain MRI Classification Model...")
 
@@ -33,7 +30,7 @@ def predict_mri(image_path):
     image_path = Path(image_path)
 
     # Check if image exists
-    if not image_path.exists():
+    if not image_path.is_file():
         print("\nError: Image file not found!")
         return
 
@@ -53,21 +50,25 @@ def predict_mri(image_path):
     image_array = np.expand_dims(image_array, axis=0)
 
     # Make prediction
-    predictions = model.predict(image_array, verbose=0)
+    predictions = model.predict(image_array, verbose=0)[0]
+
+    # Display all class probabilities
+    print("\n========== CLASS PROBABILITIES ==========")
+
+    for name, probability in zip(CLASS_NAMES, predictions):
+        print(f"{name}: {probability * 100:.2f}%")
 
     # Get predicted class
-    predicted_index = np.argmax(predictions[0])
-
+    predicted_index = np.argmax(predictions)
     predicted_class = CLASS_NAMES[predicted_index]
 
     # Get confidence score
-    confidence = predictions[0][predicted_index] * 100
+    confidence = predictions[predicted_index] * 100
 
-    # Display results
+    # Display final result
     print("\n========== MRI PREDICTION RESULTS ==========")
 
     print("Predicted Category:", predicted_class)
-
     print(f"Confidence Score: {confidence:.2f}%")
 
     print("\n============================================")
@@ -80,6 +81,6 @@ if __name__ == "__main__":
 
     image_path = input(
         "\nEnter the complete MRI image path: "
-    )
+    ).strip().strip('"')
 
     predict_mri(image_path)
